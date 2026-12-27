@@ -3,9 +3,11 @@ import Image from 'next/image';
 import {useEffect, useRef, useState} from 'react';
 import type {Preview} from '../data/projects';
 
-export default function Viewer({previews, title, onClose}: {previews: Preview[]; title: string; onClose: () => void}) {
+type Props = {previews: Preview[]; title: string; start: number; onClose: () => void};
+
+export default function Viewer({previews, title, start, onClose}: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(start);
   const count = previews.length;
   useEffect(() => {
     ref.current?.showModal();

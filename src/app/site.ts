@@ -12,7 +12,7 @@ export const person = {
   alternateName: profile.nickname,
   jobTitle: profile.role,
   url: site.href,
-  image: new URL('/assets/me.png', site).href,
+  image: new URL('/assets/portrait-day.webp', site).href,
   sameAs: [profile.github, profile.linkedin],
   worksFor: {'@type': 'Organization', name: profile.company},
   alumniOf: {'@type': 'CollegeOrUniversity', name: profile.school},

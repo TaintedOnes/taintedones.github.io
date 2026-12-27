@@ -1,8 +1,30 @@
 # Skyline artwork
 
-The built-in ImageGen tool created the evening illustration, then used it as the reference for a matching morning scene. The skyline and character are original illustrations. The project previews, mining photographs and portrait are separate, authentic materials.
+The built-in ImageGen tool created the evening illustration, then used it as the reference for a matching morning scene. The skyline and character are original illustrations. The project previews are screenshots of the live sites, and the mining photographs are real.
 
 The desktop backgrounds are [night.webp](../public/sky/night.webp) and [day.webp](../public/sky/day.webp). Smaller displays use [night-mobile.webp](../public/sky/night-mobile.webp) and [day-mobile.webp](../public/sky/day-mobile.webp). These are WebP encodings for the website. Keep the CSS media query and the early preload in `layout.tsx` in sync when changing them.
+
+## The cat and the portrait
+
+The cat on the ledge is Wilson’s ragdoll, drawn by hand on a 46 × 46 grid at two painting pixels per cell and painted into all four backgrounds. Its left ear starts at 1501, 663 in the painting’s own pixels.
+
+[portrait-night.webp](../public/assets/portrait-night.webp) and [portrait-day.webp](../public/assets/portrait-day.webp) stand in for a photograph of Wilson. They keep the hair, jacket and T-shirt but use simplified features, with the same cat and a crop of the matching background. They are drawn on a 100 × 119 grid, saved at eight pixels per cell and lossless. [blink-night.webp](../public/assets/blink-night.webp) and [blink-day.webp](../public/assets/blink-day.webp) hold only the closed eyes and line up with them exactly.
+
+## Files that depend on the paintings
+
+These were traced over the two paintings. If a painting changes shape, they have to be redrawn. A change of colour alone does not affect them.
+
+- [scene-map.webp](../public/sky/scene-map.webp) tells the shader how far away each pixel is. It is lossless and must stay that way.
+  - Red is the layer in steps of 50: 0 sky, 50 hills and haze, 100 the landmark towers and tall blocks, 150 the nearer city, 200 the rooftop. An extra 20 marks pixels that carry the outline of something nearer.
+  - Green is the distance along the expressway and blue is the lane, in steps of 60. They drive the moving traffic.
+- [city-mask.webp](../public/sky/city-mask.webp) and [city-mask-mobile.webp](../public/sky/city-mask-mobile.webp) are the silhouettes that stand in front of the lettering when WebGL is unavailable.
+- The shader also has the positions of the laptop, the sun or moon, the two meteors and the cat’s eyes, in the painting’s own 1672 × 941 pixels. They are at the top of `skyline.glsl.ts`, in `nightAt` and in `main`.
+
+## Lettering and pixel font
+
+[lettering.ts](../src/data/lettering.ts) holds the outlines of WILSON and LET’S TALK, exported from Mona Sans with a wide and a tall version of each.
+
+[pixel.woff2](../src/fonts/pixel.woff2) is based on Geist Pixel. The original draws every pixel as a separate shape, which took over a second to lay out at simulated phone speed. This build merges the pixels of each letter into one outline. It covers basic Latin letters, digits and punctuation, plus the middle dot, dashes and curly apostrophe. Any other character falls back to a system font. The [licence](../src/fonts/pixel-LICENSE.txt) is the SIL Open Font License.
 
 ## Original generation prompt
 

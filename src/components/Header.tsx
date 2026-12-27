@@ -1,24 +1,26 @@
 'use client';
 
-import {ArrowUpRight, Menu, Moon, Sun, X} from 'lucide-react';
-import {useEffect, useRef, useState} from 'react';
+import {Menu, Moon, Sun, X} from 'lucide-react';
+import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {navigation} from '../data/profile';
 import Commands from './Commands';
+
+let settle = 0;
 
 function toggleTheme() {
   const root = document.documentElement;
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-  const update = () => {
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* This tab can still switch themes. */
-    }
-  };
-  if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches)
-    document.startViewTransition(update);
-  else update();
+  // Colours only ease during the change itself, so nothing animates on load.
+  root.toggleAttribute('data-shift', true);
+  clearTimeout(settle);
+  settle = window.setTimeout(() => root.removeAttribute('data-shift'), 1200);
+  void root.offsetWidth;
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem('theme', next);
+  } catch {
+    /* This tab can still switch themes. */
+  }
 }
 
 export function Header() {
@@ -58,10 +60,11 @@ export function Header() {
     };
   }, []);
 
-  const links = navigation.map(({id, label}) => (
+  const links = navigation.map(({id, label}, index) => (
     <a
       key={id}
       href={'#' + id}
+      style={{'--i': index} as CSSProperties}
       aria-current={active === id ? 'location' : undefined}
       onClick={() => {
         if (menu.current) menu.current.open = false;
@@ -75,11 +78,11 @@ export function Header() {
         <a href="#hero" className="brand" aria-label="Wilson home">
           <svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true">
             <path fill="currentColor" d="M0 2h7v18h4V9h4V5h5v4h4v11h4V2h7v21h-4v6H21v-5h-2v-6h-3v6h-2v5H4v-6H0z" />
-            <path fill="var(--accent)" d="M35 24h5v5h-5z" />
+            <rect fill="var(--accent)" x="35" y="24" width="5" height="5" />
           </svg>
         </a>
         <nav className="desk-nav" aria-label="Primary">
-          {links.slice(0, -1)}
+          {links.slice(1, -1)}
         </nav>
         <div className="utilities">
           <Commands />
@@ -93,7 +96,7 @@ export function Header() {
             <Moon size={21} />
           </button>
           <a className="talk" href="#contact" aria-current={active === 'contact' ? 'location' : undefined}>
-            Let’s talk <ArrowUpRight size={17} />
+            Let’s talk
           </a>
           <details className="mobile-menu" ref={menu}>
             <summary className="icon-btn" aria-label="Navigation menu">
@@ -104,7 +107,6 @@ export function Header() {
           </details>
         </div>
       </div>
-      <div className="progress" aria-hidden="true" />
     </header>
   );
 }

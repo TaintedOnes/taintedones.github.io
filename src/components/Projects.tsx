@@ -1,75 +1,87 @@
 import Image from 'next/image';
-import {ArrowUpRight, Minus, Plus} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
 import {projects} from '../data/projects';
-import {Filters} from './Filters';
+import {LoanSketch} from './LoanSketch';
 import {PreviewLink} from './PreviewLink';
 
 export function Projects() {
   return (
-    <section className="wrap section projects" id="portfolio" aria-labelledby="projects-title" tabIndex={-1}>
-      <div className="section-intro">
-        <div className="kicker">03 / Portfolio</div>
-        <h2 id="projects-title">Selected projects</h2>
+    <section className="projects" id="portfolio" aria-labelledby="projects-title" tabIndex={-1}>
+      <div className="wrap">
+        <h2 id="projects-title" data-lines>
+          Selected projects
+        </h2>
       </div>
-      <Filters categories={Array.from(new Set(projects.map(project => project.category)))}>
-        {projects.map(
-          ({id, name, category, summary, previews, stack, challenge, approach, outcome, demo, repository}) => (
-            <article
-              key={id}
-              id={id}
-              className={'project reveal' + (previews.length > 1 ? ' gallery-project' : '')}
-              data-category={category}>
-              <PreviewLink previews={previews} name={name}>
-                <span className="screenshot">
-                  <Image src={previews[0].src} alt={previews[0].alt} sizes="(max-width: 740px) 90vw, 560px" />
+      {projects.map(({id, name, summary, previews, stack, challenge, approach, outcome, demo, repository}) => (
+        <article key={id} id={id} className={'wrap project ' + (previews.length > 1 ? 'racks' : 'screen')}>
+          <div className="project-head">
+            <h3 data-lines>{name}</h3>
+            <p className="summary">{summary}</p>
+            <ul className="tags" aria-label="Built with">
+              {stack.map(tool => (
+                <li key={tool}>{tool}</li>
+              ))}
+            </ul>
+            {(demo || repository) && (
+              <div className="project-links">
+                {demo && (
+                  <a
+                    className="button secondary"
+                    href={demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={'Live demo of ' + name}>
+                    Live demo <ArrowUpRight size={18} className="go" />
+                  </a>
+                )}
+                {repository && (
+                  <a
+                    className="button secondary"
+                    href={repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name + ' on GitHub'}>
+                    GitHub <ArrowUpRight size={18} className="go" />
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+          <div className="project-visual">
+            {previews.map((preview, index) => (
+              <PreviewLink key={index} previews={previews} name={name} start={index}>
+                <span className="frame" data-resolve={previews.length > 1 ? '' : undefined}>
+                  <Image
+                    src={preview.src}
+                    alt={preview.alt}
+                    // The transfer tool is shown close up, so it needs more pixels than the space it takes.
+                    sizes={
+                      previews.length > 1
+                        ? '(max-width: 760px) 46vw, 25vw'
+                        : `(max-width: 980px) 92vw, ${id === 'transfers' ? 110 : 62}vw`
+                    }
+                  />
                 </span>
               </PreviewLink>
-              <div className="project-text">
-                <h3>{name}</h3>
-                <p>{summary}</p>
-                <ul className="tags">
-                  {stack.map(tool => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-                <div className="project-actions">
-                  <details>
-                    <summary className="inline-link">
-                      <Plus size={16} />
-                      <Minus size={16} /> Case study
-                    </summary>
-                    <dl>
-                      <dt>Challenge</dt>
-                      <dd>{challenge}</dd>
-                      <dt>What I built</dt>
-                      <dd>{approach}</dd>
-                      <dt>Outcome</dt>
-                      <dd>{outcome}</dd>
-                    </dl>
-                  </details>
-                  <div className="demo-links">
-                    {demo && (
-                      <a
-                        className="inline-link"
-                        href={demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={'Live demo of ' + name}>
-                        Live demo <ArrowUpRight size={16} />
-                      </a>
-                    )}
-                    {repository && (
-                      <a className="inline-link" href={repository} target="_blank" rel="noopener noreferrer">
-                        GitHub <ArrowUpRight size={16} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </article>
-          ),
-        )}
-      </Filters>
+            ))}
+          </div>
+          <dl className="case">
+            <div>
+              <dt>Challenge</dt>
+              <dd>{challenge}</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>{approach}</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>{outcome}</dd>
+            </div>
+          </dl>
+          {id === 'calculator' && <LoanSketch />}
+        </article>
+      ))}
     </section>
   );
 }

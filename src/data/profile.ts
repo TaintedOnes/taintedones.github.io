@@ -9,7 +9,7 @@ export const profile = {
   school: 'Tunku Abdul Rahman University College',
   languages: ['Mandarin', 'English', 'Malay', 'Cantonese'],
   email: 'wilson1994120@hotmail.com',
-  phone: '+60 17-645 2889',
+  phone: '+60 17-987 5635',
   github: 'https://github.com/TaintedOnes',
   linkedin: 'https://www.linkedin.com/in/weisongchin/',
   resume: '/assets/Resume.pdf',

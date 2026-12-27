@@ -35,6 +35,14 @@ export default function Commands() {
   const [active, setActive] = useState(0);
   const results = actions.filter(({label}) => label.toLowerCase().includes(query.trim().toLowerCase()));
 
+  // Cleared on opening: the close event arrives late enough to wipe what was typed into a reopened palette.
+  function open() {
+    setQuery('');
+    setActive(0);
+    list.current?.scrollTo(0, 0);
+    dialog.current?.showModal();
+  }
+
   useEffect(() => {
     function shortcut(event: globalThis.KeyboardEvent) {
       if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || event.altKey || event.shiftKey)
@@ -42,7 +50,7 @@ export default function Commands() {
       event.preventDefault();
       if (event.repeat) return;
       if (dialog.current?.open) dialog.current.close();
-      else if (!document.querySelector('dialog[open]')) dialog.current?.showModal();
+      else if (!document.querySelector('dialog[open]')) open();
     }
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
@@ -83,7 +91,7 @@ export default function Commands() {
         aria-keyshortcuts="Control+k Meta+k"
         aria-haspopup="dialog"
         title="Command palette (Ctrl or ⌘ + K)"
-        onClick={() => dialog.current?.showModal()}>
+        onClick={open}>
         <Command aria-hidden size={14} /> K
       </button>
       <dialog
@@ -92,11 +100,6 @@ export default function Commands() {
         aria-label="Command palette"
         onClick={event => {
           if (event.target === event.currentTarget) dialog.current?.close();
-        }}
-        onClose={() => {
-          setQuery('');
-          setActive(0);
-          list.current?.scrollTo(0, 0);
         }}>
         <div className={styles.search}>
           <Search size={19} aria-hidden />

@@ -1,6 +1,7 @@
 import type {StaticImageData} from 'next/image';
-import calculator from '../images/projects/calculator.png';
-import transfers from '../images/projects/transfers.png';
+import calculator from '../images/projects/calculator.webp';
+import gouzi from '../images/projects/gouzi-tv.webp';
+import transfers from '../images/projects/transfers.webp';
 import racks from '../../public/assets/mining2.png';
 import machines from '../../public/assets/mining1.png';
 import cooling from '../../public/assets/mining3.png';
@@ -23,6 +24,27 @@ type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'gouzi-tv',
+    name: 'GouziTV',
+    category: 'Software',
+    summary: 'A self-hosted platform to search and stream films, TV series and other video from third-party sources.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Samsung Tizen', 'Vercel'],
+    challenge:
+      'Each third-party source has its own catalogue and categories, so finding one title can mean searching several places. Web players are also hard to use with a TV remote.',
+    approach:
+      'I started from the open-source LibreTV project, which provides the combined search and the player. I added browsing by genre, region and year, favourites, remote control navigation, a Samsung TV app and a new interface.',
+    outcome:
+      'One search covers every connected source and groups matching titles together. The same site works on phones, computers and TVs, with no sign-up.',
+    previews: [
+      {
+        src: gouzi,
+        alt: 'GouziTV’s category page on a TV, with colourful tiles for films, series, anime and variety shows, and the anime tile selected',
+      },
+    ],
+    demo: 'https://gouzi-tv.vercel.app/',
+    repository: 'https://github.com/TaintedOnes/GouziTV',
+  },
+  {
     id: 'calculator',
     name: 'Finance Calculator',
     category: 'Software',
@@ -37,7 +59,7 @@ export const projects: Project[] = [
     previews: [
       {
         src: calculator,
-        alt: 'Mortgage repayment form with inputs for the loan amount, term, interest rate and extra monthly payments',
+        alt: 'The calculator’s opening page asks what it will cost to renew a lease, beside a 3D estate with one plot for each of the 62 years left',
       },
     ],
     demo: 'https://gz-calculator.vercel.app/',
@@ -57,7 +79,7 @@ export const projects: Project[] = [
     previews: [
       {
         src: transfers,
-        alt: 'The transfer tool’s wallet selector and file upload area, with preparation, confirmation and results steps',
+        alt: 'The transfer tool with two example recipients pasted in, a total of 2.00 USDT and steps to prepare, review and get a receipt',
       },
     ],
     demo: 'https://gz-bulktransfer.vercel.app/',

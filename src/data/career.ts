@@ -82,20 +82,38 @@ export const education = [
 export const skills = [
   {
     group: 'Frontend',
-    items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'TypeScript', 'Vue.js', 'AngularJS'],
+    items: [
+      'HTML5',
+      'CSS3',
+      'JavaScript (ES6+)',
+      'TypeScript',
+      'Vue.js',
+      'React',
+      'Next.js',
+      'Tailwind CSS',
+      'Three.js',
+      'GSAP',
+      'AngularJS',
+    ],
     context: 'Vue.js in the Finance Calculator',
     link: 'calculator',
   },
   {
     group: 'Backend',
-    items: ['C#', 'ASP.NET', 'Java', 'Servlets', 'JSP', 'PHP'],
+    items: ['C#', 'ASP.NET', 'Java', 'Node.js'],
     context: 'Application development at Financial Link',
     link: 'role-2',
   },
   {
     group: 'Data',
-    items: ['SQL', 'Microsoft SQL Server', 'MongoDB', 'Redis', 'XML'],
+    items: ['SQL', 'Microsoft SQL Server', 'MongoDB', 'Redis', 'XML', 'SheetJS', 'IndexedDB'],
     context: 'Spreadsheet data in the transfer tool',
     link: 'transfers',
+  },
+  {
+    group: 'Platforms',
+    items: ['TRON', 'TronWeb', 'Samsung Tizen', 'Vercel'],
+    context: 'The Samsung TV app in GouziTV',
+    link: 'gouzi-tv',
   },
 ] as const;

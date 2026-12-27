@@ -6,18 +6,18 @@
     "formFactor": "mobile",
     "throttling": "simulate",
     "scores": {
-      "performance": 98,
+      "performance": 94,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 1055.2915,
-      "largest-contentful-paint": 2480.2915,
-      "total-blocking-time": 26,
+      "first-contentful-paint": 1206.3971,
+      "largest-contentful-paint": 3006.3971,
+      "total-blocking-time": 61.5,
       "cumulative-layout-shift": 0,
-      "speed-index": 1055.2915,
-      "total-byte-weight": 375278
+      "speed-index": 2003.101320853758,
+      "total-byte-weight": 626285
     }
   },
   "desktop": {
@@ -33,12 +33,12 @@
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 283.9535,
-      "largest-contentful-paint": 803.9535000000001,
-      "total-blocking-time": 0,
+      "first-contentful-paint": 326.7092,
+      "largest-contentful-paint": 326.7092,
+      "total-blocking-time": 12.5,
       "cumulative-layout-shift": 0,
-      "speed-index": 283.9535,
-      "total-byte-weight": 535783
+      "speed-index": 649.9033953996166,
+      "total-byte-weight": 853231
     }
   }
 }

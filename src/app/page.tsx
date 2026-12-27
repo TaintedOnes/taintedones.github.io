@@ -1,8 +1,11 @@
 import {Header} from '../components/Header';
 import {Hero} from '../components/Hero';
-import {About, Experience, Skills} from '../components/Career';
+import {About} from '../components/About';
+import {Journey} from '../components/Journey';
 import {Projects} from '../components/Projects';
+import {Skills} from '../components/Skills';
 import {Contact} from '../components/Contact';
+import {Motion} from '../components/Motion';
 import {profile} from '../data/profile';
 import {person} from './site';
 
@@ -16,6 +19,7 @@ export default function Portfolio() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <Motion />
       <Header />
       <main id="main">
         <header className="print-heading">
@@ -31,7 +35,7 @@ export default function Portfolio() {
         </header>
         <Hero />
         <About />
-        <Experience />
+        <Journey />
         <Projects />
         <Skills />
         <Contact />

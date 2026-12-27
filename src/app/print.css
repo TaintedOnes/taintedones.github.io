@@ -1,19 +1,14 @@
+/* A one-page résumé from the same data: current role first, qualifications after the jobs. */
 .print-heading {
   display: none;
 }
 @media print {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
   @page {
     size: A4;
-    margin: 14mm 16mm;
+    margin: 12mm 16mm;
   }
-  :root,
-  :root[data-theme='light'] {
+  :root:root,
+  :root[data-theme]:root {
     color-scheme: light;
     --fg: #111328;
     --muted: #33374d;
@@ -22,13 +17,59 @@
     --line: #bbb;
     --bar: 0px;
   }
+  /* Scroll animations leave inline styles behind. Paper shows everything in its final place. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    visibility: visible !important;
+  }
+  .topbar,
+  .skip,
+  .sr-only,
+  .skyline,
+  #hero,
+  .finale,
+  .about h2,
+  .about-photo,
+  .lead,
+  .about-more > p:not(.languages),
+  .languages svg,
+  .journey-intro > p,
+  .career-jumps,
+  .night-sky,
+  .rooftops,
+  .road,
+  .year,
+  .tower,
+  .details,
+  .project-visual,
+  .project-links,
+  .project .tags,
+  .case,
+  .loan,
+  .key-row > a,
+  dialog {
+    display: none !important;
+  }
   body,
-  .job-body,
+  .languages,
   .company,
-  .project-text p {
+  .highlight,
+  .course,
+  .summary,
+  .period,
+  .key span {
     font:
-      10pt/1.35 Arial,
+      10pt/1.4 Arial,
       sans-serif;
+    letter-spacing: 0;
+    color: var(--fg);
   }
   main {
     display: flex;
@@ -47,207 +88,138 @@
     font-weight: 600;
     color: var(--accent);
   }
-  .topbar,
-  .skip,
-  #hero,
-  .contact,
-  .kicker,
-  .about-photo,
-  .story > p,
-  .story > h2,
-  .career-jumps,
-  .preview,
-  .filters,
-  .more,
-  .chevron,
-  .count,
-  .inline-link,
-  .job::before,
-  .project-actions,
-  .job-body p,
-  .section-intro > p,
-  .skill svg,
-  .education svg,
-  .languages svg,
-  dialog {
-    display: none !important;
+  #about {
+    order: 1;
   }
-  .wrap {
+  .wrap,
+  .journey-intro,
+  .stops {
     width: auto;
-  }
-  .section,
-  .split,
-  .about-grid,
-  .work-grid,
-  .project,
-  .gallery-project,
-  .timeline,
-  details,
-  details::details-content {
-    display: block !important;
-    content-visibility: visible !important;
-    animation: none !important;
-    transform: none !important;
-  }
-  .section {
-    border: 0;
-    margin: 14pt 0 0;
-    padding: 0;
-  }
-  .split > .section-intro {
-    position: static;
-  }
-  h2,
-  .education summary {
-    font-size: 13pt;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--accent);
-    line-height: 1.5;
-    border-bottom: 1px solid #ccc;
-    min-height: 0;
-    margin-bottom: 5pt;
-  }
-  .job,
-  .skill,
-  .skill:last-child,
-  .education,
-  .project-text,
-  .gallery-project .project-text,
-  .timeline {
-    border: 0;
-    padding: 0;
     margin: 0;
   }
-  .job,
+  .section,
+  .journey,
+  .projects,
+  .journey-intro {
+    padding: 0;
+  }
+  .about,
+  .project,
+  .stop,
+  .desk,
+  .keyboard {
+    display: block;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .journey-view {
+    overflow: visible;
+  }
+  /* Headings split into animated lines go back to plain running text. */
+  .line-mask,
+  .line {
+    display: inline !important;
+    margin: 0;
+    padding: 0;
+  }
+  h2,
+  .stop:nth-last-child(1 of [data-kind='Study'])::before {
+    display: block;
+    margin: 10pt 0 4pt;
+    padding-bottom: 1pt;
+    border-bottom: 1px solid #ccc;
+    font:
+      bold 13pt/1.4 Arial,
+      sans-serif;
+    letter-spacing: 0;
+    color: var(--accent);
+  }
+  .stop:nth-last-child(1 of [data-kind='Study'])::before {
+    content: 'Education';
+  }
+  .stops {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .stop:not([data-kind='Study']) {
+    order: 1;
+  }
+  .stop,
   .project {
-    margin: 0 0 6pt;
+    margin-bottom: 5pt;
     break-inside: avoid;
   }
-  .job summary {
-    display: block;
+  .stop-text {
+    max-width: none;
     padding: 0;
   }
   .period {
     float: right;
-    font:
-      10pt/1.4 Arial,
-      sans-serif;
   }
   .position,
-  .project-text h3,
-  .skill summary,
-  .education h3 {
-    font-size: 10.5pt;
-    letter-spacing: 0;
-    line-height: 1.35;
-    font-weight: bold;
-  }
-  .position::after,
-  .project-text h3::after,
-  .education h3::after {
-    content: ' / ';
-    color: var(--accent);
-  }
-  .job-body {
-    margin: 1pt 0;
-  }
-  .job-body strong {
-    font-weight: 400;
-  }
-  .project .tags {
-    display: none;
-  }
-  .project-text h3,
-  .project-text p,
-  .gallery-project h3,
-  .skill summary,
-  .skill .tags,
-  .skill .tags li,
-  .education h3,
-  .education p,
-  .education small {
-    display: inline;
-    max-width: none;
-    line-height: 1.5;
-  }
-  .skill .tags,
-  .skill .tags li,
-  .education p,
-  .education small {
+  .project h3,
+  .key-row h3 {
+    margin: 0;
     font:
-      10pt/1.6 Arial,
+      bold 10.5pt/1.4 Arial,
       sans-serif;
+    letter-spacing: 0;
+  }
+  .company,
+  .highlight,
+  .summary {
+    margin: 0;
+    max-width: none;
+  }
+  .course {
+    margin: 2pt 0 0;
+  }
+  .course strong,
+  .course p {
+    display: inline;
+  }
+  .course p {
+    color: var(--muted);
+  }
+  .course p::before {
+    content: ' ';
+  }
+  .key-row {
+    display: grid;
+    grid-template-columns: 64pt 1fr;
+    align-items: baseline;
+    gap: 0;
+    margin-bottom: 2pt;
+  }
+  .key-row ul {
+    grid-column: auto;
+    gap: 0;
+  }
+  .key {
+    flex: none;
+    min-width: 0;
     padding: 0;
-    border: 0;
     background: none;
   }
-  .skill .tags li::before {
-    content: ' · ';
-  }
-  #about {
-    order: 1;
-  }
-  .story {
-    display: flex;
-    flex-direction: column;
-  }
-  .education {
-    order: -1;
-  }
-  .education > div + div {
-    margin-top: 3pt;
-  }
-  .education > p {
-    display: block;
-    margin: 0 0 4pt;
-    font-weight: bold;
-  }
-  .education small {
-    margin-left: 6pt;
-    white-space: nowrap;
-  }
-  .education > div {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: 12pt;
-  }
-  .education h3::after {
-    content: none;
-  }
-  .education small {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .education > div > p {
-    grid-column: 1;
-    font-size: 9pt;
-  }
-  .skill .tags li:first-child::before {
-    content: none;
-  }
-  .skill,
-  .skill::details-content {
-    display: flex !important;
-    align-items: baseline;
-  }
-  .skill summary {
-    min-width: 64pt;
+  .key span {
+    display: inline;
     min-height: 0;
+    padding: 0;
+    background: none !important;
+    box-shadow: none;
   }
-  .skill .tags {
-    margin: 2pt 0;
-  }
-  .timeline::before {
-    display: none;
+  .key:not(:last-child) span::after {
+    content: ',\00a0';
   }
   .languages {
+    display: block;
     margin: 12pt 0 0;
-    font-size: 10pt;
-    gap: 6pt;
   }
   .languages::before {
-    content: 'Languages';
+    content: 'Languages: ';
     font-weight: bold;
   }
 }

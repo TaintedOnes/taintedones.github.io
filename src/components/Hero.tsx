@@ -1,63 +1,64 @@
-import {ArrowDown, ArrowUpRight, Download, Mail} from 'lucide-react';
+import {ArrowDown, Download, Mail} from 'lucide-react';
+import type {CSSProperties} from 'react';
+import {wilson} from '../data/lettering';
 import {profile} from '../data/profile';
 import GithubIcon from './Icon/GithubIcon';
 import LinkedInIcon from './Icon/LinkedInIcon';
-import {Sky} from './Sky';
+import {Lettering} from './Lettering';
 import {LocalTime} from './LocalTime';
+import {PauseScene} from './PauseScene';
 
-function Stars() {
-  return (
-    <svg aria-hidden="true" className="sparkles" viewBox="0 0 50 54" fill="currentColor">
-      <path d="M16 14h4v10h4v4h10v4H24v4h-4v10h-4V36h-4v-4H2v-4h10v-4h4z" />
-      <path d="M39 0h3v6h6v3h-6v6h-3V9h-6V6h6zM38 41h2v4h4v2h-4v4h-2v-4h-4v-2h4z" />
-    </svg>
-  );
-}
+const order = (i: number) => ({'--i': i}) as CSSProperties;
 
 export function Hero() {
   return (
-    <section id="hero" aria-labelledby="greeting" tabIndex={-1}>
-      <Sky />
-      <div className="wrap stage">
-        <div className="intro">
-          <div className="location">
-            <span className="beacon" />
-            {profile.basedIn}
-            <LocalTime />
+    <section id="hero" className="scene" aria-labelledby="greeting" tabIndex={-1}>
+      <div className="stage">
+        <div className="sky" aria-hidden="true" />
+        <div className="wrap">
+          <div className="stage-top">
+            <p className="hello" aria-hidden="true">
+              Hi, I’m
+            </p>
           </div>
           <h1 id="greeting">
-            Hi, I’m <span>{profile.nickname}.</span>
-            <Stars />
+            <span className="sr-only">Hi, I’m {profile.nickname}.</span>
+            <Lettering shapes={wilson} id="name" />
           </h1>
-          <p className="role">
-            {profile.role}
-            <span aria-hidden="true" className="caret" />
+          <p className="place">
+            <span className="where">{profile.basedIn}</span> <LocalTime />
           </p>
-          <p className="description">{profile.intro}</p>
-          <div className="actions">
-            <a href="#portfolio" className="button primary">
-              View projects <ArrowUpRight size={19} />
-            </a>
-            <a href={profile.resume} className="button secondary" download>
-              Download resume <Download size={18} />
-            </a>
-          </div>
-          <div className="networks">
-            <a href={profile.github} aria-label="GitHub">
-              <GithubIcon />
-            </a>
-            <a href={profile.linkedin} aria-label="LinkedIn">
-              <LinkedInIcon />
-            </a>
-            <a href={'mailto:' + profile.email} aria-label="Email Wilson">
-              <Mail />
-            </a>
+          <div className="stage-copy">
+            <p className="role" style={order(1)}>
+              {profile.role}
+            </p>
+            <p className="description" style={order(2)}>
+              {profile.intro}
+            </p>
+            <div className="actions" style={order(3)}>
+              <a href="#portfolio" className="button primary">
+                View projects <ArrowDown size={18} className="down" />
+              </a>
+              <a href={profile.resume} className="button secondary" download>
+                Download resume <Download size={18} className="down" />
+              </a>
+            </div>
+            <div className="networks" style={order(4)}>
+              <a className="icon-btn" href={profile.github} aria-label="GitHub">
+                <GithubIcon />
+              </a>
+              <a className="icon-btn" href={profile.linkedin} aria-label="LinkedIn">
+                <LinkedInIcon />
+              </a>
+              <a className="icon-btn" href={'mailto:' + profile.email} aria-label="Email Wilson">
+                <Mail />
+              </a>
+            </div>
           </div>
         </div>
-        <a className="scroll-link" href="#about">
-          <ArrowDown size={16} />
-          Scroll to explore
-        </a>
+        <div className="city" aria-hidden="true" />
+        <div className="scrim" aria-hidden="true" />
+        <PauseScene />
       </div>
     </section>
   );

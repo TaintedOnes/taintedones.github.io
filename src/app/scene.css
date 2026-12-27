@@ -1,0 +1,397 @@
+/*
+ * The skyline appears twice: the opening and the finale. Without WebGL it is three stacked layers:
+ * painting, lettering, then the painting again masked to the city so the towers stand in front of the name.
+ */
+.skyline {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gl .skyline.on {
+  visibility: visible;
+}
+.scene {
+  position: relative;
+  --art-h: 100%;
+  --art-x: 80%;
+  --art-y: 58%;
+}
+.stage {
+  position: relative;
+  min-height: max(100svh, 620px);
+  isolation: isolate;
+  overflow: clip;
+  color: var(--fg);
+}
+.sky,
+.city {
+  position: absolute;
+  inset: var(--art-top, 0) 0 auto;
+  height: var(--art-h);
+  background: var(--art) var(--art-x) var(--art-y) / cover no-repeat;
+}
+.city {
+  z-index: 2;
+  mask: url('/sky/city-mask.webp') var(--art-x) var(--art-y) / cover no-repeat;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(to top, var(--bg), transparent 16%),
+    radial-gradient(ellipse 64% 56% at 0% 100%, var(--bg) 18%, transparent);
+  opacity: 0.92;
+}
+.stage > .wrap {
+  width: calc(100% - 2 * var(--gutter));
+  min-height: inherit;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  padding-block: calc(var(--bar) + 1.5svh) clamp(24px, 4.5svh, 52px);
+}
+.stage-top,
+.stage-copy {
+  position: relative;
+  z-index: 4;
+}
+.stage-top {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: clamp(12px, 2svh, 24px);
+  min-height: 2.2rem;
+}
+.hello {
+  font-size: clamp(1.35rem, 2.3vw, 2.4rem);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.place {
+  position: relative;
+  z-index: 4;
+  margin-top: 14px;
+  display: flex;
+  gap: 0.9em;
+  font: 400 clamp(0.85rem, 1.1vw, 1.05rem)/1.4 var(--pixel);
+  white-space: nowrap;
+}
+.lettering {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, 32svh * 6.13);
+  height: auto;
+  overflow: visible;
+}
+.lettering.tall {
+  display: none;
+  width: min(100%, 30svh * 3.59);
+}
+.finale .lettering {
+  width: min(100%, 30svh * 8.32);
+}
+.finale .lettering.tall {
+  width: min(100%, 36svh * 1.82);
+}
+/* Ultrawide: a larger name keeps its last letter clear of the towers. */
+@media (min-aspect-ratio: 21/10) {
+  #hero .lettering {
+    width: min(100%, 37svh * 6.13);
+  }
+}
+.stage-copy {
+  align-self: end;
+  max-width: 46rem;
+  padding-top: 32px;
+}
+.role {
+  font-size: clamp(1.7rem, 2.75vw, 3rem);
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.description {
+  margin-top: 14px;
+  max-width: 29rem;
+  text-wrap: balance;
+  font-size: clamp(1.03rem, 1.25vw, 1.2rem);
+  line-height: 1.55;
+}
+.actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.networks {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0 0 -11px;
+}
+.networks svg {
+  width: 22px;
+  height: 22px;
+}
+.pause {
+  position: absolute;
+  z-index: 4;
+  right: calc(var(--gutter) - 8px);
+  bottom: clamp(20px, 4svh, 48px);
+  color: #fff;
+  background: rgb(6 9 38 / 62%);
+}
+.pause:hover {
+  color: #fff;
+  background: rgb(6 9 38 / 90%);
+}
+html:not(.gl) .pause {
+  display: none;
+}
+
+/* Finale */
+.finale {
+  background: var(--bg);
+}
+.finale .stage > .wrap {
+  grid-template-rows: auto auto 1fr;
+  padding-top: calc(var(--bar) + 4px);
+}
+.finale .stage-copy {
+  max-width: none;
+}
+.finale .scrim {
+  background:
+    linear-gradient(to top, var(--bg), transparent 22%),
+    radial-gradient(ellipse 84% 62% at 0% 100%, var(--bg) 34%, transparent);
+}
+.email-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+}
+.email-row a {
+  font-size: clamp(1.15rem, 3.3vw, 3.5rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.email-row a:hover {
+  color: var(--accent);
+}
+.email-row [role='status'] {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 28px;
+  margin-top: 14px;
+}
+@media (max-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .contact-links {
+    max-width: 24rem;
+  }
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: clamp(16px, 4svh, 44px);
+  font-size: 0.94rem;
+}
+/* Upright screens: crop to the towers and give the copy solid ground underneath. */
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    --art-top: 10svh;
+    --art-h: 72%;
+    --art-x: 76%;
+    --art-y: 100%;
+  }
+  .sky::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 12%;
+    background: linear-gradient(var(--bg), transparent);
+  }
+  .sky,
+  .city {
+    background-image: var(--art-tall);
+  }
+  .city {
+    mask-image: url('/sky/city-mask-mobile.webp');
+  }
+  .scrim {
+    opacity: 1;
+    background: linear-gradient(
+      to top,
+      var(--bg) 22%,
+      color-mix(in srgb, var(--bg) 74%, transparent) 34%,
+      transparent 47%
+    );
+  }
+  footer {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .finale .scrim {
+    background: linear-gradient(
+      to top,
+      var(--bg) 24%,
+      color-mix(in srgb, var(--bg) 86%, transparent) 33%,
+      transparent 44%
+    );
+  }
+  .where {
+    display: none;
+  }
+  .stage > .wrap {
+    grid-template-rows: auto auto 1fr;
+  }
+  #hero :is(.stage-top, .place) {
+    grid-area: 1 / 1;
+  }
+  #hero .place {
+    place-self: start end;
+    margin-top: 0.5em;
+  }
+  .lettering.wide {
+    display: none;
+  }
+  .lettering.tall {
+    display: block;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .scrim,
+  .finale .scrim {
+    background: linear-gradient(
+      to top,
+      var(--bg) 34%,
+      color-mix(in srgb, var(--bg) 78%, transparent) 46%,
+      transparent 62%
+    );
+  }
+}
+@media (max-width: 620px) {
+  .description {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .actions {
+    margin-top: 18px;
+    gap: 9px;
+  }
+  .actions .button {
+    flex: 1 1 auto;
+    min-height: 50px;
+    padding-inline: 12px;
+    gap: 8px;
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+  }
+  .networks {
+    margin-top: 8px;
+  }
+  .finale .actions .button {
+    flex: initial;
+  }
+  .contact-links {
+    gap: 0 20px;
+    font-size: 0.98rem;
+  }
+  .email-row a {
+    font-size: clamp(1.02rem, 5.5vw, 2rem);
+  }
+}
+
+@media screen {
+  /* The camera needs distance to travel. Both runways exist only while motion is on. */
+  .motion .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+  .motion .stage > .wrap {
+    height: 100%;
+    min-height: 0;
+  }
+  .motion #hero {
+    --runway: 150svh;
+    height: calc(100svh + var(--runway));
+  }
+  .motion .finale {
+    --runway: 190svh;
+    height: calc(100svh + var(--runway));
+    scroll-margin-top: calc(-1 * var(--runway) - var(--bar));
+  }
+  .motion.gl .finale {
+    background: none;
+  }
+  .motion.gl :is(.sky, .city) {
+    visibility: hidden;
+  }
+  .motion.gl .lettering {
+    opacity: 0;
+  }
+
+  /* Opening: the city is still dark and the name comes up from behind the horizon. */
+  .motion:not(.gl) #hero :is(.sky, .city) {
+    filter: brightness(var(--dim)) saturate(0.8);
+  }
+  .motion #hero .lettering path {
+    animation: ascend 1.15s calc(80ms + var(--i) * 65ms) var(--ease) backwards;
+  }
+  .motion #hero :is(.stage-top, .place, .role, .description, .actions, .networks) {
+    animation: lift 0.9s calc(0.55s + var(--i, 0) * 80ms) var(--ease) backwards;
+  }
+  /* No WebGL: keep the painting, drop the distance the camera would have covered. */
+  .motion.still .scene {
+    height: 100svh;
+    --runway: 0svh;
+  }
+  .motion.still .about {
+    margin-top: 0;
+  }
+  /* The finale opens at the page’s own time of day, before its colours turn. */
+  .motion.gl .finale .place {
+    color: #fff5e6;
+    transition: color 0.5s;
+  }
+  .motion.gl[data-theme='light'] .finale .place {
+    color: #10173f;
+  }
+  .motion.gl[data-tone='flip'] .finale .place {
+    color: var(--fg);
+  }
+  .motion.still #hero :is(.sky, .city) {
+    filter: none;
+    transition: filter 1.4s;
+  }
+}
+@keyframes ascend {
+  from {
+    transform: translateY(260%);
+  }
+}
+.lettering path {
+  transform-box: fill-box;
+}
