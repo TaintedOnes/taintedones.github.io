@@ -1,0 +1,253 @@
+.print-heading {
+  display: none;
+}
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  :root,
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --fg: #111328;
+    --muted: #33374d;
+    --accent: #463785;
+    --bg: white;
+    --line: #bbb;
+    --bar: 0px;
+  }
+  body,
+  .job-body,
+  .company,
+  .project-text p {
+    font:
+      10pt/1.35 Arial,
+      sans-serif;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  .print-heading {
+    display: block;
+    order: -1;
+  }
+  .print-heading strong {
+    font-size: 21pt;
+    letter-spacing: -0.02em;
+  }
+  .print-heading p {
+    font-size: 13pt;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .topbar,
+  .skip,
+  #hero,
+  .contact,
+  .kicker,
+  .about-photo,
+  .story > p,
+  .story > h2,
+  .career-jumps,
+  .preview,
+  .filters,
+  .more,
+  .chevron,
+  .count,
+  .inline-link,
+  .job::before,
+  .project-actions,
+  .job-body p,
+  .section-intro > p,
+  .skill svg,
+  .education svg,
+  .languages svg,
+  dialog {
+    display: none !important;
+  }
+  .wrap {
+    width: auto;
+  }
+  .section,
+  .split,
+  .about-grid,
+  .work-grid,
+  .project,
+  .gallery-project,
+  .timeline,
+  details,
+  details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .section {
+    border: 0;
+    margin: 14pt 0 0;
+    padding: 0;
+  }
+  .split > .section-intro {
+    position: static;
+  }
+  h2,
+  .education summary {
+    font-size: 13pt;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--accent);
+    line-height: 1.5;
+    border-bottom: 1px solid #ccc;
+    min-height: 0;
+    margin-bottom: 5pt;
+  }
+  .job,
+  .skill,
+  .skill:last-child,
+  .education,
+  .project-text,
+  .gallery-project .project-text,
+  .timeline {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .job,
+  .project {
+    margin: 0 0 6pt;
+    break-inside: avoid;
+  }
+  .job summary {
+    display: block;
+    padding: 0;
+  }
+  .period {
+    float: right;
+    font:
+      10pt/1.4 Arial,
+      sans-serif;
+  }
+  .position,
+  .project-text h3,
+  .skill summary,
+  .education h3 {
+    font-size: 10.5pt;
+    letter-spacing: 0;
+    line-height: 1.35;
+    font-weight: bold;
+  }
+  .position::after,
+  .project-text h3::after,
+  .education h3::after {
+    content: ' / ';
+    color: var(--accent);
+  }
+  .job-body {
+    margin: 1pt 0;
+  }
+  .job-body strong {
+    font-weight: 400;
+  }
+  .project .tags {
+    display: none;
+  }
+  .project-text h3,
+  .project-text p,
+  .gallery-project h3,
+  .skill summary,
+  .skill .tags,
+  .skill .tags li,
+  .education h3,
+  .education p,
+  .education small {
+    display: inline;
+    max-width: none;
+    line-height: 1.5;
+  }
+  .skill .tags,
+  .skill .tags li,
+  .education p,
+  .education small {
+    font:
+      10pt/1.6 Arial,
+      sans-serif;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .skill .tags li::before {
+    content: ' · ';
+  }
+  #about {
+    order: 1;
+  }
+  .story {
+    display: flex;
+    flex-direction: column;
+  }
+  .education {
+    order: -1;
+  }
+  .education > div + div {
+    margin-top: 3pt;
+  }
+  .education > p {
+    display: block;
+    margin: 0 0 4pt;
+    font-weight: bold;
+  }
+  .education small {
+    margin-left: 6pt;
+    white-space: nowrap;
+  }
+  .education > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12pt;
+  }
+  .education h3::after {
+    content: none;
+  }
+  .education small {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .education > div > p {
+    grid-column: 1;
+    font-size: 9pt;
+  }
+  .skill .tags li:first-child::before {
+    content: none;
+  }
+  .skill,
+  .skill::details-content {
+    display: flex !important;
+    align-items: baseline;
+  }
+  .skill summary {
+    min-width: 64pt;
+    min-height: 0;
+  }
+  .skill .tags {
+    margin: 2pt 0;
+  }
+  .timeline::before {
+    display: none;
+  }
+  .languages {
+    margin: 12pt 0 0;
+    font-size: 10pt;
+    gap: 6pt;
+  }
+  .languages::before {
+    content: 'Languages';
+    font-weight: bold;
+  }
+}

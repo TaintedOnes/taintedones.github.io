@@ -1,0 +1,44 @@
+{
+  "mobile": {
+    "lighthouseVersion": "13.9.1",
+    "url": "http://127.0.0.1:39761/",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1055.2915,
+      "largest-contentful-paint": 2480.2915,
+      "total-blocking-time": 26,
+      "cumulative-layout-shift": 0,
+      "speed-index": 1055.2915,
+      "total-byte-weight": 375278
+    }
+  },
+  "desktop": {
+    "lighthouseVersion": "13.9.1",
+    "url": "http://127.0.0.1:39761/",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "formFactor": "desktop",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 283.9535,
+      "largest-contentful-paint": 803.9535000000001,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0,
+      "speed-index": 283.9535,
+      "total-byte-weight": 535783
+    }
+  }
+}

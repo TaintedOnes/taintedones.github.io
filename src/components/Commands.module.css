@@ -1,0 +1,114 @@
+.trigger,
+.search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  font: 500 13px/1 var(--mono);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.trigger:hover,
+.search button:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.dialog {
+  position: fixed;
+  inset: min(14dvh, 120px) 0 auto;
+  width: min(500px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 0;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 96px #0205124d;
+}
+
+.dialog::backdrop {
+  background: #05091c8c;
+  backdrop-filter: blur(6px);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.search:has(input:focus) {
+  border-color: var(--accent);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  background: transparent;
+  color: var(--fg);
+  caret-color: var(--accent);
+  border: none;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.dialog p {
+  color: var(--muted);
+  margin: 8px 16px 24px;
+}
+
+.list {
+  max-height: calc(72dvh - 68px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+}
+
+.list [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.list svg {
+  color: var(--muted);
+}
+
+.list [aria-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.list [aria-selected='true'] svg {
+  color: var(--accent);
+}
+
+.list svg + svg {
+  margin-left: auto;
+}
